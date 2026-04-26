@@ -20,23 +20,24 @@ export default function Awards() {
         }
       />
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 items-stretch">
         {awards.map((a, i) => {
           const Icon = icons[i % icons.length];
           return (
-            <Reveal key={a.title} delay={i * 0.08}>
-              <article className="card card-hover relative overflow-hidden p-6 sm:p-7">
+            <Reveal key={a.title} delay={i * 0.08} className="h-full">
+              <article className="card card-hover relative overflow-hidden h-full flex flex-col p-6 sm:p-7">
                 <div
                   aria-hidden
                   className="absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br from-amber-300/30 to-accent-300/30 blur-3xl"
                 />
 
-                <div className="flex items-start gap-4">
-                  <span className="relative inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-[0_15px_30px_-10px_rgba(245,158,11,0.6)]">
-                    <Icon size={20} />
+                <div className="flex items-start gap-5 flex-1">
+                  <span className="relative inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 text-white shadow-[0_15px_30px_-10px_rgba(245,158,11,0.6)] p-3.5">
+                    <Icon className="h-full w-full" strokeWidth={2.25} />
                     <span className="absolute inset-0 rounded-2xl ring-1 ring-white/40" />
+                    <span className="absolute inset-1 rounded-xl ring-1 ring-white/15" />
                   </span>
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex flex-col flex-1">
                     <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-700">
                       {a.badge}
                     </div>

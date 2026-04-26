@@ -243,21 +243,21 @@ export const awards = [
     org: "Virtusa Managed Services Day · Jul 2025",
     badge: "Certificate of Excellence",
     detail:
-      "Recognized by AIMS Practice leadership for consistently exceeding expectations and setting new benchmarks in performance, leadership, and innovation within Managed Services.",
+      "Recognized by AIMS Practice leadership for consistently exceeding expectations and setting new benchmarks in performance and innovation.",
   },
   {
     title: "IntelliOps Hackathon Winner",
     org: "Virtusa · 2024",
     badge: "Best Innovation Implementation",
     detail:
-      "Won the Domain-Specific category, competing against 40+ teams with a production-aimed GenAI solution.",
+      "Won the Domain-Specific category against 40+ teams with a production-aimed GenAI solution that shipped to enterprise clients.",
   },
   {
     title: "HighFlyer Award",
     org: "Virtusa India R&R · Q2 FY26",
     badge: "Top Performer",
     detail:
-      "Recognition awarded to the highest-impact engineers across Virtusa's India delivery teams.",
+      "Awarded to the highest-impact engineers across Virtusa's India delivery teams for sustained, measurable business outcomes.",
   },
 ];
 
