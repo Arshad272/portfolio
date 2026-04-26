@@ -37,8 +37,8 @@ export const heroEssence = [
   },
   {
     iconKey: "trophy",
-    title: "2× Industry Awards",
-    description: "IntelliOps Winner · HighFlyer recognition",
+    title: "3× Industry Awards",
+    description: "Pinnacle Performer · IntelliOps Winner · HighFlyer",
   },
 ];
 
@@ -238,6 +238,13 @@ export const projects = [
 ];
 
 export const awards = [
+  {
+    title: "Pinnacle Performer",
+    org: "Virtusa Managed Services Day · Jul 2025",
+    badge: "Certificate of Excellence",
+    detail:
+      "Recognized by AIMS Practice leadership for consistently exceeding expectations and setting new benchmarks in performance, leadership, and innovation within Managed Services.",
+  },
   {
     title: "IntelliOps Hackathon Winner",
     org: "Virtusa · 2024",

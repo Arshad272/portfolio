@@ -307,8 +307,17 @@ function PortraitCard() {
       />
 
       <FloatingBadge
+        className="absolute top-6 -left-3 sm:-left-6 hidden sm:flex"
+        delay={0.9}
+        variant="amber"
+        icon={<Award size={14} />}
+        label="Certificate of Excellence"
+        value="Pinnacle Performer"
+      />
+
+      <FloatingBadge
         className="absolute -bottom-3 right-4 sm:right-10 hidden sm:flex"
-        delay={0.95}
+        delay={1.05}
         variant="default"
         icon={<Award size={14} />}
         label="HighFlyer · Q2 FY26"

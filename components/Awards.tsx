@@ -1,11 +1,11 @@
 "use client";
 
-import { Trophy, Medal } from "lucide-react";
+import { Trophy, Medal, Award } from "lucide-react";
 import Reveal from "./Reveal";
 import SectionHeader from "./SectionHeader";
 import { awards } from "@/lib/data";
 
-const icons = [Trophy, Medal];
+const icons = [Award, Trophy, Medal];
 
 export default function Awards() {
   return (
@@ -20,7 +20,7 @@ export default function Awards() {
         }
       />
 
-      <div className="grid md:grid-cols-2 gap-5 lg:gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
         {awards.map((a, i) => {
           const Icon = icons[i % icons.length];
           return (
