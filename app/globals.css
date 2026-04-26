@@ -1,7 +1,124 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
+/* ============================================================
+   Tailwind v4 — CSS-first theme
+   ============================================================ */
+@theme {
+  /* Fonts (wired up to next/font CSS variables in app/layout.tsx) */
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-sora), var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+
+  /* ---------------- Color: ink (neutral) ---------------- */
+  --color-ink-50: #f6f7fb;
+  --color-ink-100: #eceef5;
+  --color-ink-200: #d6dae8;
+  --color-ink-300: #b3bad0;
+  --color-ink-400: #8993b3;
+  --color-ink-500: #646e92;
+  --color-ink-600: #4b5478;
+  --color-ink-700: #3a4262;
+  --color-ink-800: #252a44;
+  --color-ink-900: #13162b;
+  --color-ink-950: #08091a;
+
+  /* ---------------- Color: accent (indigo) ---------------- */
+  --color-accent-50: #eef4ff;
+  --color-accent-100: #dbe6ff;
+  --color-accent-200: #bccfff;
+  --color-accent-300: #8eadff;
+  --color-accent-400: #5e83ff;
+  --color-accent-500: #3b5dff;
+  --color-accent-600: #2a3ff5;
+  --color-accent-700: #2230d6;
+  --color-accent-800: #1f2aab;
+  --color-accent-900: #1f2986;
+
+  /* ---------------- Color: violet glow ---------------- */
+  --color-violet-glow: #7c5cff;
+
+  /* ---------------- Shadows ---------------- */
+  --shadow-glass:
+    0 1px 0 0 rgba(255, 255, 255, 0.6) inset,
+    0 10px 30px -10px rgba(31, 41, 99, 0.18);
+  --shadow-soft: 0 10px 40px -15px rgba(31, 41, 99, 0.25);
+  --shadow-glow:
+    0 0 0 1px rgba(94, 131, 255, 0.25),
+    0 20px 50px -20px rgba(94, 131, 255, 0.45);
+
+  /* ---------------- Animations ---------------- */
+  --animate-blob: blob 18s infinite ease-in-out;
+  --animate-blob-slow: blob 24s infinite ease-in-out;
+  --animate-float: float 8s ease-in-out infinite;
+  --animate-shimmer: shimmer 3s linear infinite;
+  --animate-fade-up: fade-up 0.8s ease-out both;
+  --animate-marquee: marquee 35s linear infinite;
+
+  @keyframes blob {
+    0%,
+    100% {
+      transform: translate(0, 0) scale(1);
+    }
+    33% {
+      transform: translate(40px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-30px, 30px) scale(0.95);
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+    100% {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes fade-up {
+    0% {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* ============================================================
+   v4 compatibility: keep border defaults like v3 to preserve our look.
+   ============================================================ */
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, #e5e7eb);
+  }
+}
+
+/* ============================================================
+   Globals
+   ============================================================ */
 :root {
   --foreground: 19 22 43;
   --background: 246 247 251;
@@ -49,6 +166,9 @@ body {
   background: linear-gradient(180deg, #94a3e3, #7d8cd8);
 }
 
+/* ============================================================
+   Component utility classes (used heavily across components)
+   ============================================================ */
 @layer components {
   .glass {
     @apply bg-white/60 backdrop-blur-xl border border-white/60 shadow-glass;
@@ -77,14 +197,11 @@ body {
   .lead {
     @apply text-base sm:text-lg text-ink-600 leading-relaxed;
   }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 will-change-transform;
-  }
   .btn-primary {
-    @apply btn text-white bg-gradient-to-br from-accent-500 to-violet-glow shadow-glow hover:translate-y-[-1px] hover:shadow-[0_25px_60px_-20px_rgba(94,131,255,0.6)] active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 will-change-transform text-white bg-gradient-to-br from-accent-500 to-violet-glow shadow-glow hover:translate-y-[-1px] hover:shadow-[0_25px_60px_-20px_rgba(94,131,255,0.6)] active:translate-y-0;
   }
   .btn-ghost {
-    @apply btn text-ink-800 bg-white/70 backdrop-blur-md border border-ink-900/10 hover:bg-white hover:border-ink-900/15 hover:translate-y-[-1px];
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-medium transition-all duration-300 will-change-transform text-ink-800 bg-white/70 backdrop-blur-md border border-ink-900/10 hover:bg-white hover:border-ink-900/15 hover:translate-y-[-1px];
   }
   .chip {
     @apply inline-flex items-center gap-1.5 rounded-full border border-ink-900/10 bg-white/70 backdrop-blur px-3 py-1 text-xs font-medium text-ink-700;
